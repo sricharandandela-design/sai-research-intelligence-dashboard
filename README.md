@@ -1,31 +1,60 @@
-# Sai University Research Intelligence Dashboard
+<div align="center">
 
-An interactive Streamlit dashboard that retrieves publication records dynamically from the Sai University Publications API.
+# 📚 Sai University Research Intelligence Dashboard
 
-## Features
+### Explore publication records through live filters, charts and insights
+
+![Python](https://img.shields.io/badge/Python-3B82F6?style=for-the-badge&logo=python&logoColor=white) ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white) ![Research](https://img.shields.io/badge/Research-7C3AED?style=for-the-badge) ![Data](https://img.shields.io/badge/Data-14B8A6?style=for-the-badge)
+
+[Overview](#overview) · [Dashboard features](#dashboard-features) · [Run locally](#run-locally) · [Reading the metrics](#reading-the-metrics)
+
+</div>
+
+## Overview
+
+An interactive Streamlit dashboard that retrieves publication records from the Sai University Publications API and helps explore them by school, author, year, indexing status and other fields.
+
+## Dashboard features
+
 - Filter by year, school, SaiU faculty author, document type, indexing status, SJR quartile, publisher and SDG.
-- Filter-aware KPIs for total records, Scopus, Web of Science, Q1, schools, faculty authors, SDGs and years.
-- Publication trend, school contribution, document type, indexing, quartile, faculty contribution and SDG charts.
-- Automatically generated observations, searchable/sortable publication explorer, publication links and CSV export.
-- Handles missing metadata without silently removing publication records.
+- View filter-aware publication totals and KPI cards.
+- Explore charts for trends, schools, document types, indexing, quartiles, faculty contribution and SDGs.
+- Search and sort publication records, open publication links, and export filtered data to CSV.
+- Keep records with missing metadata visible instead of silently dropping them.
 
-## Run locally
-1. Install Python 3.10 or newer.
-2. Open a terminal in this folder.
-3. Install packages:
-   ```bash
-   python -m pip install -r requirements.txt
-   ```
-4. Start the dashboard:
-   ```bash
-   streamlit run app.py
-   ```
-5. The app opens in your browser. It fetches live data from:
-   `https://sai-publications-dashboard.vercel.app/api/publications`
+## Data source
 
-## Notes on interpretation
-- Publication counts are API records after filtering. The app does not deduplicate by title.
-- Scopus and WoS counts use the API's `Indexing Status` field. A record can count in both.
-- Q1 counts only records explicitly marked `Q1` in `SJR Quartile`.
-- Faculty contribution uses `SaiU Authors`, not the full external author list.
-- SDG totals count publication-goal associations; one publication may map to multiple goals.
+The dashboard fetches live records from the [Sai Publications API](https://sai-publications-dashboard.vercel.app/api/publications).
+
+<details>
+<summary>Run locally</summary>
+
+Install Python 3.10 or newer, then run these commands from the project folder:
+
+```bash
+python -m pip install -r requirements.txt
+streamlit run app.py
+```
+
+The dashboard opens in your browser.
+
+</details>
+
+<details>
+<summary>Reading the metrics carefully</summary>
+
+- Publication counts reflect API records after filters; titles are not deduplicated.
+- Scopus and Web of Science totals use the API's Indexing Status field. One record may appear in both.
+- Q1 counts include records explicitly marked Q1 in SJR Quartile.
+- Faculty totals use SaiU Authors, not every author listed on a publication.
+- SDG totals count publication-goal links; one publication may map to more than one goal.
+
+</details>
+
+## Built with
+
+Python · Streamlit · Sai University Publications API
+
+---
+
+A research data exploration project.
